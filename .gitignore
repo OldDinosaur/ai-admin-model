@@ -1,0 +1,33 @@
+# ===== OS / IDE =====
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.iml
+*.log
+
+# ===== Java / Maven =====
+backend/target/
+!.mvn/wrapper/maven-wrapper.jar
+*.class
+
+# ===== Node / Vite =====
+frontend/node_modules/
+frontend/dist/
+frontend/dist-ssr/
+frontend/.vite/
+*.local
+
+# ===== env / secrets =====
+*.env.local
+backend/src/main/resources/application-local.yml
+
+# ===== 本地运行产物 / 工具配置 =====
+dump.rdb
+.claude/
+logs/
+.temp/
+backend/uploads/
+*.png
+# 保留示例截图
+!docs/screenshots/*.png

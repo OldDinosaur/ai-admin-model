@@ -1,0 +1,89 @@
+server:
+  port: 8081
+  servlet:
+    context-path: /api
+
+spring:
+  application:
+    name: sys-template
+  profiles:
+    active: dev
+  # 后端 API 提示文案国际化
+  messages:
+    basename: i18n/messages
+    encoding: UTF-8
+    fallback-to-system-locale: false
+
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://${MYSQL_HOST:localhost}:${MYSQL_PORT:3306}/${MYSQL_DB:sys_template}?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai&useSSL=false&allowPublicKeyRetrieval=true&zeroDateTimeBehavior=convertToNull
+    username: ${MYSQL_USER:root}
+    password: ${MYSQL_PASSWORD:root123456}
+
+  servlet:
+    multipart:
+      max-file-size: 10MB
+      max-request-size: 10MB
+
+  data:
+    redis:
+      host: ${REDIS_HOST:localhost}
+      port: ${REDIS_PORT:6379}
+      password: ${REDIS_PASSWORD:}
+      database: 0
+      timeout: 5s
+
+# MyBatis-Plus
+mybatis-plus:
+  mapper-locations: classpath*:mapper/**/*.xml
+  type-aliases-package: com.example.sys.module
+  configuration:
+    map-underscore-to-camel-case: true
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+  global-config:
+    banner: false
+    db-config:
+      id-type: auto
+      logic-delete-field: deleted
+      logic-delete-value: 1
+      logic-not-delete-value: 0
+
+# 应用自定义配置
+app:
+  security:
+    # 首次启动是否把种子账号(admin/user)的占位密码初始化为默认密码；生产请置 false
+    init-seed-password: true
+    default-admin-password: admin123
+    default-user-password: user123
+    # 登录图形验证码
+    captcha-enabled: true
+  jwt:
+    # 生产环境务必用环境变量覆盖为足够长的随机串
+    secret: ${JWT_SECRET:sys-template-please-change-this-secret-to-a-long-random-string-0123456789}
+    # 令牌有效期（分钟）
+    expire-minutes: 720
+    header: Authorization
+    prefix: "Bearer "
+  ai:
+    # 每个用户每分钟允许的 AI 消息数（限流，防滥用/死循环）
+    rate-limit-per-minute: 20
+    # 单次会话最多工具调用轮数（熔断）
+    max-tool-rounds: 5
+    # 调用上游模型的超时（秒）
+    request-timeout-seconds: 60
+  upload:
+    dir: uploads
+
+# OpenAPI / Swagger
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+  api-docs:
+    path: /v3/api-docs
+
+logging:
+  level:
+    com.example.sys: debug
+  # 同时输出到文件，便于排查（重启后生成；可直接打开查看或粘贴给我）
+  file:
+    name: logs/backend.log

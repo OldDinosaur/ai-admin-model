@@ -1,0 +1,26 @@
+# 生产环境配置：覆盖开发环境的不安全默认值
+# 启动方式: java -jar --spring.profiles.active=prod
+
+spring:
+  # 生产关闭 MyBatis SQL 日志
+  mybatis-plus:
+    configuration:
+      log-impl: org.apache.ibatis.logging.nologging.NoLoggingImpl
+
+app:
+  security:
+    # 生产开启验证码
+    captcha-enabled: true
+    # 不自动初始化种子密码
+    init-seed-password: false
+
+# 生产关闭 Swagger / OpenAPI
+springdoc:
+  api-docs:
+    enabled: false
+  swagger-ui:
+    enabled: false
+
+logging:
+  level:
+    com.example.sys: info

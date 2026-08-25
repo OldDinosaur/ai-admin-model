@@ -1,0 +1,25 @@
+/* 路由与元素过渡动画 */
+.fade-transform-enter-active,
+.fade-transform-leave-active {
+  transition: all 0.25s;
+}
+.fade-transform-enter-from {
+  opacity: 0;
+  transform: translateX(-12px);
+}
+.fade-transform-leave-to {
+  opacity: 0;
+  transform: translateX(12px);
+}
+
+.slide-fade-enter-active {
+  transition: all 0.2s ease-out;
+}
+.slide-fade-leave-active {
+  transition: all 0.2s ease-in;
+}
+.slide-fade-enter-from,
+.slide-fade-leave-to {
+  opacity: 0;
+  transform: translateY(10px);
+}

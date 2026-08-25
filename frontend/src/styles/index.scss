@@ -1,0 +1,157 @@
+@use './transition.scss';
+
+:root {
+  --app-header-height: 50px;
+  --app-sidebar-width: 210px;
+  --app-sidebar-collapsed-width: 64px;
+
+  /* ── 品牌色彩系统 ── */
+  --brand-primary: #7c5cfc;          /* AI 紫色 — 品牌核心色 */
+  --brand-primary-light: #a78bfa;    /* 悬停 / 强调 */
+  --brand-primary-dark: #6d4ee8;     /* 活跃 / 按下 */
+  --brand-accent: #00d4aa;           /* 青绿 — 在线/成功辅助色 */
+
+  /* ── 侧边栏浅色体系（默认，跟随主题切换） ── */
+  --sidebar-bg: #ffffff;
+  --sidebar-bg-hover: #f5f7fa;
+  --sidebar-bg-active: var(--el-color-primary-light-9, #ecf0ff);
+  --sidebar-text: #606266;
+  --sidebar-text-active: var(--el-color-primary, #7c5cfc);
+  --sidebar-text-hover: #303133;
+  --sidebar-border: var(--el-border-color-light);
+  --sidebar-divider: var(--el-border-color-lighter);
+  --sidebar-submenu-bg: rgba(0, 0, 0, 0.04);
+
+  /* ── AI 活跃条纹（Signature 元素） ── */
+  --ai-stripe-gradient: linear-gradient(
+    90deg,
+    #7c5cfc 0%,
+    #00d4aa 50%,
+    #7c5cfc 100%
+  );
+
+  /* ── 等宽字体（数据 / Token / 代码） ── */
+  --font-mono: 'JetBrains Mono', 'Fira Code', 'Cascadia Code', 'SF Mono',
+    Consolas, 'Liberation Mono', monospace;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#app {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Helvetica Neue', Helvetica, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei',
+    Arial, sans-serif;
+  font-size: 14px;
+  -webkit-font-smoothing: antialiased;
+  color: var(--el-text-color-primary);
+  background-color: var(--el-bg-color-page);
+}
+
+a {
+  text-decoration: none;
+  color: var(--el-color-primary);
+}
+
+/* 通用间距 */
+.app-container {
+  padding: 16px;
+}
+
+.search-bar {
+  margin-bottom: 12px;
+}
+
+.mb-2 {
+  margin-bottom: 8px;
+}
+.mb-3 {
+  margin-bottom: 12px;
+}
+.mt-2 {
+  margin-top: 8px;
+}
+.flex-between {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.pagination-bar {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 16px;
+}
+
+/* 预加载动画（index.html 中占位，挂载后被替换） */
+.app-loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  gap: 16px;
+}
+.app-loading__spinner {
+  width: 40px;
+  height: 40px;
+  border: 3px solid #e4e7ed;
+  border-top-color: var(--el-color-primary, var(--brand-primary));
+  border-radius: 50%;
+  animation: app-loading-rotate 0.8s linear infinite;
+}
+.app-loading__text {
+  color: #909399;
+  font-size: 14px;
+}
+@keyframes app-loading-rotate {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* 滚动条美化 */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--el-border-color-darker);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* ── AI 活跃条纹动画（Signature） ── */
+@keyframes ai-stripe-flow {
+  0% { background-position: 0% 50%; }
+  100% { background-position: 200% 50%; }
+}
+
+.ai-stripe {
+  height: 2px;
+  background: var(--ai-stripe-gradient);
+  background-size: 200% 100%;
+  animation: ai-stripe-flow 3s linear infinite;
+  flex-shrink: 0;
+}
+
+/* ── 暗黑模式：侧边栏切换为黑色 ── */
+html.dark {
+  --sidebar-bg: #000000;
+  --sidebar-bg-hover: #1c1c1c;
+  --sidebar-text: #a3a4ad;
+  --sidebar-text-hover: #e0e1e6;
+  --sidebar-border: rgba(255, 255, 255, 0.05);
+  --sidebar-divider: rgba(255, 255, 255, 0.06);
+  --sidebar-submenu-bg: rgba(255, 255, 255, 0.03);
+}
